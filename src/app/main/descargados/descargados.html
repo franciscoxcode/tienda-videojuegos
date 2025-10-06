@@ -1,1 +1,13 @@
-<p>descargados works!</p>
+<h2>📥 Juegos más descargados</h2>
+
+<div class="games-grid">
+  <div class="game-card" *ngFor="let game of mostDownloadedGames">
+    <img [src]="game.image" [alt]="game.title" />
+    <h3>{{ game.title }}</h3>
+    <p>{{ game.description }}</p>
+    <p>
+      <strong>⭐ {{ game.rating }}</strong>
+    </p>
+    <p>Descargas: {{ game.downloads }}</p>
+  </div>
+</div>
