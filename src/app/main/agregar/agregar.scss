@@ -1,0 +1,14 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 400px;
+  margin: auto;
+}
+
+input,
+textarea,
+button {
+  padding: 0.5rem;
+  border-radius: 4px;
+}

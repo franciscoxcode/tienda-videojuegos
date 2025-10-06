@@ -1,1 +1,30 @@
-<p>agregar works!</p>
+<h2>🕹️ Agregar videojuego</h2>
+
+<form (ngSubmit)="onAddGame()">
+  <label>Título:</label>
+  <input type="text" [(ngModel)]="newGame.title" name="title" required />
+
+  <label>Descripción:</label>
+  <textarea [(ngModel)]="newGame.description" name="description" required></textarea>
+
+  <label>Fecha de lanzamiento:</label>
+  <input type="date" [(ngModel)]="newGame.releaseDate" name="releaseDate" required />
+
+  <label>Imagen (URL):</label>
+  <input type="text" [(ngModel)]="newGame.image" name="image" />
+
+  <label>Calificación:</label>
+  <input type="number" [(ngModel)]="newGame.rating" name="rating" min="0" max="5" step="0.1" />
+
+  <label>Descargas:</label>
+  <input type="number" [(ngModel)]="newGame.downloads" name="downloads" />
+
+  <label>
+    <input type="checkbox" [(ngModel)]="newGame.comingSoon" name="comingSoon" />
+    Próximamente
+  </label>
+
+  <button type="submit">Agregar</button>
+</form>
+
+<p *ngIf="message">{{ message }}</p>
