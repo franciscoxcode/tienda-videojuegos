@@ -12,6 +12,8 @@ export class Menu {
   constructor(private router: Router) {}
 
   onLogout() {
+    localStorage.removeItem('loggedUser');
+    localStorage.removeItem('users');
     this.router.navigate(['/auth/login']);
   }
 }

@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
   {
@@ -7,6 +8,7 @@ export const routes: Routes = [
   },
   {
     path: 'main',
+    canMatch: [authGuard],
     loadChildren: () => import('./main/main-routing-module').then((m) => m.routes),
   },
   {

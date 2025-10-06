@@ -43,7 +43,7 @@ export class UsersService {
   }
 
   isLoggedIn(): boolean {
-    return this.loggedUser !== null;
+    return localStorage.getItem('loggedUser') !== null;
   }
 
   private getUsers(): { username: string; password: string }[] {
