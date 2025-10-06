@@ -1,21 +1,61 @@
 .menu {
-  background-color: #222;
-  color: white;
-  padding: 1rem;
-}
-ul {
-  list-style: none;
   display: flex;
-  gap: 1rem;
-}
-a,
-button {
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #1e1e1e, #2c2c2c);
+  padding: 0.8rem 2rem;
   color: white;
-  text-decoration: none;
-  background: none;
-  border: none;
-  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
-.active {
-  text-decoration: underline;
+
+.logo {
+  font-size: 1.3rem;
+  margin: 0;
+  color: #00bcd4;
+  letter-spacing: 0.5px;
+}
+
+.menu-links {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.menu-links a:hover,
+.menu-links a.active {
+  color: #00bcd4;
+  border-bottom: 2px solid #00bcd4;
+  padding-bottom: 2px;
+}
+
+.menu-right button {
+  background-color: transparent;
+  color: #ff6b6b;
+  border: 1px solid #ff6b6b;
+  padding: 0.4rem 1rem;
+  border-radius: 5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.menu-right button:hover {
+  background-color: #ff6b6b;
+  color: #fff;
+}
+
+.content {
+  padding: 2rem;
 }

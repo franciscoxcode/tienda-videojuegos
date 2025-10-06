@@ -1,11 +1,20 @@
 <nav class="menu">
-  <ul>
-    <li><a routerLink="/main/populares" routerLinkActive="active">Más populares</a></li>
-    <li><a routerLink="/main/descargados" routerLinkActive="active">Más descargados</a></li>
+  <div class="menu-left">
+    <h1 class="logo">🎮 Tienda de Videojuegos</h1>
+  </div>
+
+  <ul class="menu-links">
+    <li><a routerLink="/main/populares" routerLinkActive="active">Populares</a></li>
+    <li><a routerLink="/main/descargados" routerLinkActive="active">Descargados</a></li>
     <li><a routerLink="/main/proximamente" routerLinkActive="active">Próximamente</a></li>
-    <li><a routerLink="/main/agregar" routerLinkActive="active">Agregar videojuego</a></li>
-    <li><button (click)="onLogout()">Salir</button></li>
+    <li><a routerLink="/main/agregar" routerLinkActive="active">Agregar</a></li>
   </ul>
+
+  <div class="menu-right">
+    <button (click)="onLogout()">⎋ Salir</button>
+  </div>
 </nav>
 
-<router-outlet></router-outlet>
+<main class="content">
+  <router-outlet></router-outlet>
+</main>
