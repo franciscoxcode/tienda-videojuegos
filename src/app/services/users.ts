@@ -5,23 +5,31 @@ import { Router } from '@angular/router';
   providedIn: 'root',
 })
 export class UsersService {
-  private users: { username: string; password: string }[] = [];
   private loggedUser: string | null = null;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) {
+    // Cargar usuario activo desde localStorage (si existe)
+    this.loggedUser = localStorage.getItem('loggedUser');
+  }
 
   register(username: string, password: string): boolean {
-    const userExists = this.users.some((u) => u.username === username);
+    const users = this.getUsers();
+
+    const userExists = users.some((u) => u.username === username);
     if (userExists) return false;
 
-    this.users.push({ username, password });
+    users.push({ username, password });
+    localStorage.setItem('users', JSON.stringify(users));
     return true;
   }
 
   login(username: string, password: string): boolean {
-    const user = this.users.find((u) => u.username === username && u.password === password);
+    const users = this.getUsers();
+
+    const user = users.find((u) => u.username === username && u.password === password);
     if (user) {
       this.loggedUser = username;
+      localStorage.setItem('loggedUser', username);
       this.router.navigate(['/main']);
       return true;
     }
@@ -30,10 +38,16 @@ export class UsersService {
 
   logout(): void {
     this.loggedUser = null;
+    localStorage.removeItem('loggedUser');
     this.router.navigate(['/auth/login']);
   }
 
   isLoggedIn(): boolean {
     return this.loggedUser !== null;
+  }
+
+  private getUsers(): { username: string; password: string }[] {
+    const usersData = localStorage.getItem('users');
+    return usersData ? JSON.parse(usersData) : [];
   }
 }
