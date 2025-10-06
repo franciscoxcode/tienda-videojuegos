@@ -1,0 +1,11 @@
+<nav class="menu">
+  <ul>
+    <li><a routerLink="/main/populares" routerLinkActive="active">Más populares</a></li>
+    <li><a routerLink="/main/descargados" routerLinkActive="active">Más descargados</a></li>
+    <li><a routerLink="/main/proximamente" routerLinkActive="active">Próximamente</a></li>
+    <li><a routerLink="/main/agregar" routerLinkActive="active">Agregar videojuego</a></li>
+    <li><button (click)="onLogout()">Salir</button></li>
+  </ul>
+</nav>
+
+<router-outlet></router-outlet>
