@@ -13,7 +13,6 @@ export class Menu {
 
   onLogout() {
     localStorage.removeItem('loggedUser');
-    localStorage.removeItem('users');
     this.router.navigate(['/auth/login']);
   }
 }
